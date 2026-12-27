@@ -1,0 +1,67 @@
+<p align="center">
+  <img src="icons/harbour-tech-tok-512.png" alt="Tech-Tok Icon" width="128" />
+</p>
+
+<h1 align="center">Tech-Tok</h1>
+
+<p align="center">
+  <strong>Dedicated TikTok Client for Sailfish OS</strong><br/>
+  Isolated Chromium Wayland Session &bull; Native Sailfish OS Keyboard (Maliit) &bull; Dedicated Bottom Navigation &amp; Search &bull; Unified TechApps Settings
+</p>
+
+<p align="center">
+  <img src="screenshots/tech-tok-main.png" alt="Tech-Tok main view and bottom navigation bar on Sailfish OS" width="280" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="screenshots/tech-tok-sailfish-setup.png" alt="Tech-Tok Silica setup screen sharing the Tech-Web Chromium runtime" width="280" />
+</p>
+
+---
+
+## Overview
+
+Part of the **Tech Suite** family for Sailfish OS alongside **Tech-Web**, **Tech-Music**, **Tech-Calendar**, and **Tech-Message**, **Tech-Tok** (`harbour-tech-tok`, App ID `tech.tok.com.pl`) is a standalone, touch-friendly TikTok client built specifically for Sailfish OS smartphones.
+
+Instead of duplicating hundreds of megabytes of browser binaries on your phone, Tech-Tok safely reuses **Tech-Web**'s already-installed Chromium rootfs in read-only mode while keeping its own strictly isolated user profile, Wayland socket (`wayland-techtok`), and dedicated TikTok interface.
+
+## Key Features
+
+- **Dedicated TikTok App Shell:** Launches directly from the Sailfish OS App Grid with its own Tech Suite neon globe icon, dark vertical shell, and a clean 5-button bottom navigation bar (**For You**, **Following**, **Search**, **Profile**, and **More**).
+- **Working Search & Direct Login:** Uses TikTok's full web interface in a phone-tailored vertical viewport so search (`Search` button for keywords or `@creator`), direct e-mail/phone login, and OAuth login (Facebook, Google, Apple) work inside the app without broken Android app-store redirects.
+- **Native Sailfish OS Keyboard (Maliit):** Integrates directly with Sailfish OS's native Jolla keyboard (`jolla-keyboard`) over asynchronous Maliit P2P D-Bus for both the native Search overlay and web inputs (login forms, OAuth popups, and comments).
+- **Zero Extra Engine Footprint & Full Profile Isolation:** Shares the read-only Chromium runtime from Tech-Web while storing all Tech-Tok session data, cache, and preferences separately under `~/.local/share/harbour-tech-tok/`.
+- **Unified Sailfish OS Settings (`Settings → System → TechApps`):** Automatically registers a drop-in **Tech-Tok** settings page inside Sailfish OS System Settings with options for startup feed (`For You`, `Following`, `Explore`), start muted, Stable/Alpha update channel, cache cleanup (preserving login), and one-tap profile reset.
+
+## Release Channels
+
+- **Stable (`Tech-Tok`):** Verified, tested stable releases land in [ihusky02/Tech-Tok](https://github.com/ihusky02/Tech-Tok).
+- **Alpha (`Tech-Tok-alpha`):** Early test builds and active development updates are published in [ihusky02/Tech-Tok-alpha](https://github.com/ihusky02/Tech-Tok-alpha).
+
+## Requirements
+
+- Sailfish OS (`aarch64`, tested on Fairphone 5)
+- **Tech-Web** installed with its Chromium engine downloaded (`~/.local/share/harbour-tech-web/engine/rootfs`)
+- Qt 5.15 Wayland compositor packages from **Sailfish OS:Chum** (`opt-qt5-qtwayland`, `opt-qt5-qtdeclarative-tools`)
+
+## Installation on Sailfish OS
+
+Install directly on your Sailfish OS phone:
+```bash
+git clone https://github.com/ihusky02/Tech-Tok-alpha.git
+cd Tech-Tok-alpha
+devel-su sh install.sh
+```
+
+Or deploy from a computer over SSH:
+```bash
+git clone https://github.com/ihusky02/Tech-Tok-alpha.git
+cd Tech-Tok-alpha
+sh install.sh defaultuser@192.168.2.15
+```
+
+## Built with AI & Vibe Coding
+
+**Tech-Tok** is developed through human-guided vibe coding with **Antigravity (Google DeepMind)** and tested live on real Sailfish OS hardware (Fairphone 5).
+
+## License
+
+Licensed under **GPL-3.0-or-later** — see [`LICENSE`](LICENSE).
