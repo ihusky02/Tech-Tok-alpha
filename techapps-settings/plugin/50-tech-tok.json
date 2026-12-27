@@ -1,0 +1,12 @@
+{
+    "id": "tech-tok",
+    "appId": "tech.tok.com.pl",
+    "order": 50,
+    "name": "Tech-Tok",
+    "package": "harbour-tech-tok",
+    "accent": "#fe2c55",
+    "page": "TechTokSettingsPage.qml",
+    "helper": "techtok_settings_helper",
+    "summary_fn": "get_summary",
+    "defaultSummary": "TikTok Client"
+}

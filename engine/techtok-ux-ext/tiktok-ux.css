@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Tech-Tok vertical smartphone layout refinements for TikTok Web */
+
+html, body {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  background-color: #08080c !important;
+}
+
+/* Collapse wide desktop left sidebar so feed and search fill the phone width */
+[class*="DivSideNavPlaceholderContainer"],
+[class*="DivSideNavContainer"],
+[class*="DivLeftNav"],
+aside[class*="SideNav"] {
+  max-width: 56px !important;
+  width: 56px !important;
+  min-width: 0 !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+
+/* Keep main video feed, search results, and profile grids inside 100vw */
+[class*="DivMainContent"],
+[class*="DivSearchLayout"],
+[class*="DivVideoList"],
+[class*="DivItemContainerV2"],
+[class*="DivFeedContainer"],
+[class*="DivBrowserModeContainer"] {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Ensure login dialogs and auth forms fit cleanly inside portrait screens */
+div[role="dialog"],
+div[aria-modal="true"],
+[class*="LoginModal"],
+[class*="DivLoginContainer"],
+[class*="DivModalContainer"],
+[class*="DivCenterWrapper"],
+[class*="DivLoginOptionContainer"],
+[class*="DivHalfScreenContainer"] {
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+}
+
+div[role="dialog"] > div,
+div[aria-modal="true"] > div,
+[class*="DivLoginContainer"],
+[class*="DivModalContainer"],
+[class*="DivLoginOptionContainer"] {
+  width: 100% !important;
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  max-height: 92vh !important;
+}
+
+form input,
+form button,
+[class*="DivBoxContainer"],
+[class*="DivInputContainer"],
+[class*="StyledButton"] {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Hide redundant Android app-download promo banners */
+[data-e2e="top-open-app-btn"],
+[class*="DivOpenAppBanner"],
+[class*="DivDownloadBanner"],
+[class*="DivAppBanner"],
+[class*="AppDownloadBanner"],
+[class*="DivBottomBanner"],
+a[href*="play.google.com/store/apps/details?id=com.zhiliaoapp"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

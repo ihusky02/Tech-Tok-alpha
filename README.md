@@ -2,12 +2,14 @@
   <img src="icons/harbour-tech-tok-512.png" alt="Tech-Tok Icon" width="128" />
 </p>
 
-<h1 align="center">Tech-Tok</h1>
+<h1 align="center">Tech-Tok (Alpha)</h1>
 
 <p align="center">
-  <strong>Dedicated TikTok Client for Sailfish OS</strong><br/>
+  <strong>Dedicated TikTok Client for Sailfish OS — Alpha Test Channel</strong><br/>
   Isolated Chromium Wayland Session &bull; Native Sailfish OS Keyboard (Maliit) &bull; Dedicated Bottom Navigation &amp; Search &bull; Unified TechApps Settings
 </p>
+
+> **Alpha Channel Notice:** This repository hosts early test builds and active development updates for **Tech-Tok** (`v0.1.0-alpha.1`). For verified stable releases, see [ihusky02/Tech-Tok](https://github.com/ihusky02/Tech-Tok).
 
 <p align="center">
   <img src="screenshots/tech-tok-main.png" alt="Tech-Tok main view and bottom navigation bar on Sailfish OS" width="280" />

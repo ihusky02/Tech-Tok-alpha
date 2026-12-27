@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Tech-Tok View
+Icon=harbour-tech-tok
+Exec=/usr/bin/harbour-tech-tok-view
+NoDisplay=true
+X-Nemo-Application-Type=no-invoker
+# Immutable Tech Suite package identifier (do not change)
+X-TechSuite-AppId=tech.tok.com.pl
+
+[X-Sailjail]
+Sandboxing=Disabled

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Tech-Tok Sailfish UX Bridge",
+  "version": "0.1.1",
+  "description": "Connects Tech-Tok's Sailfish OS bottom bar and native Maliit keyboard with the vertical TikTok web layout.",
+  "permissions": [
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://tiktok.com/*", "https://*.tiktok.com/*"],
+      "css": ["tiktok-ux.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

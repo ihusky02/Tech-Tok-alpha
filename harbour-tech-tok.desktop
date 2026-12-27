@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Tech-Tok
+Comment=Dedicated TikTok Client for Sailfish OS
+Icon=harbour-tech-tok
+Exec=/usr/share/harbour-tech-tok/engine/techtok-entry.sh %u
+X-Nemo-Application-Type=no-invoker
+X-Nemo-Single-Instance=no
+Categories=AudioVideo;Video;Network;
+# Immutable Tech Suite package identifier (do not change)
+X-TechSuite-AppId=tech.tok.com.pl
+
+[X-Sailjail]
+Sandboxing=Disabled
+OrganizationName=org.techtok
+ApplicationName=TechTok
