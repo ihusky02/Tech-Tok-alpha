@@ -32,6 +32,7 @@ Instead of duplicating hundreds of megabytes of browser binaries on your phone, 
 - **Native Sailfish OS Keyboard (Maliit):** Integrates directly with Sailfish OS's native Jolla keyboard (`jolla-keyboard`) over asynchronous Maliit P2P D-Bus for both the native Search overlay and web inputs (login forms, OAuth popups, and comments).
 - **Zero Extra Engine Footprint & Full Profile Isolation:** Shares the read-only Chromium runtime from Tech-Web while storing all Tech-Tok session data, cache, and preferences separately under `~/.local/share/harbour-tech-tok/`.
 - **Unified Sailfish OS Settings (`Settings → System → TechApps`):** Automatically registers a drop-in **Tech-Tok** settings page inside Sailfish OS System Settings with options for startup feed (`For You`, `Following`, `Explore`), start muted, Stable/Alpha update channel, cache cleanup (preserving login), and one-tap profile reset.
+- **Complete Clean Uninstaller ([`uninstall.sh`](uninstall.sh)):** One-command clean removal of all Tech-Tok system files, TechApps plugin, Wayland sockets, and isolated TikTok profile/cookies/cache (leaving Tech-Web's shared Chromium engine untouched), with an optional `--keep-data` mode.
 
 ## Release Channels
 
@@ -58,6 +59,22 @@ Or deploy from a computer over SSH:
 git clone https://github.com/ihusky02/Tech-Tok-alpha.git
 cd Tech-Tok-alpha
 sh install.sh defaultuser@192.168.2.15
+```
+
+## Complete Uninstall (`uninstall.sh`)
+
+Every installation includes a built-in clean uninstaller ([`uninstall.sh`](uninstall.sh)) installed to `/usr/share/harbour-tech-tok/uninstall.sh`. By default it stops running Tech-Tok processes and removes **everything** — system files, launcher symlink, desktop entries, icons, the TechApps Settings plugin (plus the shared TechApps hub if no other TechApps remain), and all per-user TikTok session data, cookies, settings, and cache (`~/.local/share/harbour-tech-tok`, `~/.config/*`, `~/.cache/*`). Tech-Web's shared Chromium engine is left untouched.
+
+```bash
+# Complete clean uninstall directly on Sailfish OS (removes app + all user session/profile/cache):
+devel-su sh /usr/share/harbour-tech-tok/uninstall.sh
+
+# Or from the cloned repository (local or remote over SSH):
+devel-su sh uninstall.sh
+sh uninstall.sh defaultuser@192.168.2.15
+
+# Remove only system files while preserving your TikTok login session and settings:
+devel-su sh /usr/share/harbour-tech-tok/uninstall.sh --keep-data
 ```
 
 ## Built with AI & Vibe Coding
