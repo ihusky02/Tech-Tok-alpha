@@ -272,6 +272,14 @@ WaylandCompositor {
             color: "#08080c"
             title: "Tech-Tok"
 
+            onClosing: {
+                close.accepted = true
+                if (compositor.activeToplevel) {
+                    try { compositor.activeToplevel.sendClose() } catch (e) {}
+                }
+                Qt.quit()
+            }
+
             readonly property int s: Math.max(1, compositor.uiScale)
             readonly property int navBarHeight: Math.round(56 * s)
             readonly property int activeKbHeight: compositor.nativeImVisible

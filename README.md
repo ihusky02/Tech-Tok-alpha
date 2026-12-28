@@ -9,7 +9,13 @@
   Isolated Chromium Wayland Session &bull; Native Sailfish OS Keyboard (Maliit) &bull; Dedicated Bottom Navigation &amp; Search &bull; Unified TechApps Settings
 </p>
 
-> **Alpha Channel Notice:** This repository hosts early test builds and active development updates for **Tech-Tok** (`v0.1.0-alpha.1`). For verified stable releases, see [ihusky02/Tech-Tok](https://github.com/ihusky02/Tech-Tok).
+> **Alpha Channel Notice (`v0.1.0-alpha.2`):** This repository hosts early test builds and critical engineering work for **Tech-Tok**. For verified stable releases, see [ihusky02/Tech-Tok](https://github.com/ihusky02/Tech-Tok).
+
+> [!IMPORTANT]
+> ### Critical Fixes in `v0.1.0-alpha.2` — Background Chromium & Battery Drain Prevention
+> - **Guaranteed Clean Window Shutdown (`hostWin.onClosing`):** Added an explicit `onClosing` handler in `techtok-compositor.qml` that sends `sendClose()` to Chromium and exits cleanly via `Qt.quit()`, preventing hidden background sessions after closing the app cover in Sailfish OS Lipstick.
+> - **Zero-Polling Compositor Exit Watcher & Full Mount-Namespace Process Teardown (`techtok-launch.sh`):** Added a zero-polling compositor-exit trigger and complete per-session mount-namespace (`unshare -m` / `/proc/<pid>/ns/mnt`) cleanup (`SIGTERM` with 2 s graceful profile flush -> `SIGKILL`), ensuring **100% of Chromium processes** (browser, renderers, zygote, GPU, AudioService, and reparented `chrome_crashpad_handler`) terminate immediately on exit with zero background battery drain.
+> - **GPU Crash-Fallback Guard:** Prevented early-exit GPU fallback from relaunching Chromium after the compositor has already exited.
 
 <p align="center">
   <img src="screenshots/tech-tok-main.png" alt="Tech-Tok main view and bottom navigation bar on Sailfish OS" width="280" />

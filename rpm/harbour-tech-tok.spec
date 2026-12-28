@@ -4,7 +4,7 @@
 
 Name:       harbour-tech-tok
 Summary:    Dedicated TikTok Client for Sailfish OS (Tech Suite)
-Version:    %{?_pkg_version:%{_pkg_version}}%{!?_pkg_version:0.1.0~alpha.1}
+Version:    %{?_pkg_version:%{_pkg_version}}%{!?_pkg_version:0.1.0~alpha.2}
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/ihusky02/Tech-Tok
